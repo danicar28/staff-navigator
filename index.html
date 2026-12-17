@@ -660,7 +660,6 @@
                 <div class="flex items-center justify-between gap-1.5 border-b border-white/10 pb-1">
                     <h3 id="abxResultDrugName" class="font-extrabold text-xs sm:text-sm leading-tight truncate">--</h3>
                     <div class="flex items-center gap-1 shrink-0">
-                        <span id="abxEditedBadge" class="hidden bg-amber-400/25 border border-amber-300/50 text-amber-100 text-[8px] font-extrabold px-1 py-0.2 rounded" title="Dosaggio modificato rispetto alla tabella originale">MODIFICATO</span>
                         <button type="button" onclick="openAbxEditor()" class="w-6 h-5 rounded bg-white/10 border border-white/20 text-sky-100 active:scale-95 flex items-center justify-center" title="Modifica dosaggi (PIN)"><i class="fa-solid fa-pen text-[9px]"></i></button>
                         <span id="abxResultBandLabel" class="bg-sky-500/25 border border-sky-400/40 text-sky-100 text-[9px] font-extrabold px-1.5 py-0.2 rounded">
                             Cl.Cr &gt; 80 ml/min
@@ -5536,8 +5535,6 @@ In "uncertainDays" elenca i giorni (1-${daysCount}) in cui non sei sicuro di ave
             const activeBand = abx.bands[matchedIdx];
 
             document.getElementById('abxResultDrugName').textContent = abx.name;
-            const editedBadge = document.getElementById('abxEditedBadge');
-            if (editedBadge) editedBadge.classList.toggle('hidden', !abxOverrides[abx.id]);
             document.getElementById('abxResultBandLabel').textContent = activeBand.label;
             document.getElementById('abxLoadingDoseText').textContent = abx.loadingDose;
 
